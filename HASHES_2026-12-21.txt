@@ -1,0 +1,61 @@
+==============================================================================
+12/12/2026 BASELINE & 12/21/2026 TLA+ VERIFIED RELEASE — SHA-256 MANIFEST (9 FILES)
+==============================================================================
+
+Release Date Anchor:       12 December 2026
+ASOP-01 Freeze Date:       7 December 2026
+TLC Verification Run:      13 December 2026 (PASSED — 0 errors, 2,275,992 distinct states)
+Public Release Target:     21 December 2026
+License (TLA+ Bundle):     CC0 1.0 Universal
+
+
+------------------------------------------------------------------------------
+SECTION 1: CORE 12/12 FILING ARTIFACTS (3 FILES — FROZEN)
+------------------------------------------------------------------------------
+
+[1] Master_Aleph_Seed_2026-12-12_Cover_Edition_353p.pdf
+    SHA-256: 3a214e23e34ad5454287173bf53047fd3c60de868650bc77f47111e2e2942092
+
+[2] Kernel_1.4.2_P2_Canonical.txt
+    SHA-256: e2b035c2d8e41da99d9e8935fa320686c26f2fc097461436cd0a7bfe5292d47f
+
+[3] ASOP-01_Unified_Edition_0.5.txt
+    SHA-256: 41a5671c5b9b06994a250aade03aaa7067e4b34d3c743b5d01abae3f8fbd72e1
+
+
+------------------------------------------------------------------------------
+SECTION 2: TLA+ VERIFICATION BUNDLE (6 FILES — VERIFIED FINAL)
+------------------------------------------------------------------------------
+
+[4] SeedKernel_v1_1.tla
+    SHA-256: 6ee01041c245f85ae72f51ccb4ac4a33290522f1d8148ed7fa12d45df847e9ad
+
+[5] SeedKernel_v1_1.cfg
+    SHA-256: f023f0973744d431ee67d223809d67e84a2873a43b9ade43292b17d751fe3eef
+
+[6] README.md
+    SHA-256: b8dd5bca5467471adef9ca408fcf7de24782b3814137828862810c86186a69f0
+
+[7] VERIFICATION.md
+    SHA-256: 4895e6a88f378cda2c9db3b8789036d52396536eb8fa46275ef48ea6ffc3a8cc
+
+[8] LICENSE
+    SHA-256: 3f37230e49680cfec0098512b4f769a14ec4a56fa3f0aa2b1230634b562463a0
+
+[9] tlc_output_2026-12-13.txt
+    SHA-256: 18187d99f97ceff40829b13a362a8ee88c961b31e4c5245b6f9d2f376cc8f209
+
+
+------------------------------------------------------------------------------
+SECTION 3: LOCAL VERIFICATION COMMANDS
+------------------------------------------------------------------------------
+
+macOS / Linux (TLA+ Bundle):
+  shasum -a 256 SeedKernel_v1_1.tla SeedKernel_v1_1.cfg README.md VERIFICATION.md LICENSE tlc_output_2026-12-13.txt
+
+Windows (PowerShell — TLA+ Bundle):
+  Get-FileHash -Algorithm SHA256 SeedKernel_v1_1.tla, SeedKernel_v1_1.cfg, README.md, VERIFICATION.md, LICENSE, tlc_output_2026-12-13.txt | Format-Table Hash, Path -AutoSize
+
+==============================================================================
+END OF MANIFEST
+==============================================================================
