@@ -29,4 +29,11 @@ In `SeedKernel_v1_1.tla`, `Transduce(n)` permits a node to transition from eithe
 1. **Epistemic Accountability Without Coercion:** If an unmet finding automatically triggered a hard lock, nodes would face a perverse incentive to suppress or manufacture `Open_Met` to preserve movement. Separating recording from punishment ensures truthful reporting never costs a participant its continuity.
 2. **Safety Faults vs. Unmet Findings:** Structural integrity violations fail closed via `OpPorchHold` (protective containment) and `EmptySlot` (idempotency guards). An `Open_Unmet` outcome is an honest finding, not a safety fault.
 3. **Liveness & Governed Recurrence:** Hard-blocking `Transduce(n)` on `Open_Unmet` would either deadlock the node in `Open` (violating liveness) or require a coercive compliance loop. Permitting transduction preserves relational continuity and governed recurrence across cycles.
-4. **Minimal Kernel, Composable Policy:** The Kernel guarantees non-coercion, truthful memory, and protective containment. Strict domain-level blocking belongs at the policy layer, where downstream deployments can gate on the recorded `Open_Unmet
+4. **Minimal Kernel, Composable Policy:** The Kernel guarantees non-coercion, truthful memory, and protective containment. Strict domain-level blocking belongs at the policy layer, where downstream deployments can gate on the recorded `Open_Unmet` status.
+
+## 4. Formal Verification Boundary (`I29_Prop` & `I33_Prop`)
+
+To maintain strict precision between architectural intent, specification rules, and machine-checked properties in v1.1:
+
+- **Encoded in the specification and checked within the TLC run (v1.1):** `Transduce(n)` does not block on `Open_Unmet`; safety faults fail closed via `OpPorchHold`; pre-state slot collisions are guarded by `EmptySlot`; temporal property `I29_Prop` (`[][I29_NonDestructiveHistory]_vars`) enforces non-shrinking monotonicity over `milestones`, `signals`, and committed records; and temporal property `I33_Prop` (`[][I33_UnmetCriterionPreserved]_vars`) guarantees that once an artifact's status is recorded as `Open_Unmet`, no subsequent transition can overwrite that status.
+- **Explicit boundary:** `I29_Prop` itself does not cover the mutable artifact status map—immutability of `Open_Unmet` is enforced separately by `I33_Prop`.
